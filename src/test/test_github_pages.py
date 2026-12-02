@@ -16,9 +16,9 @@ class PagesTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             output = root / 'dist'
-            for path in ['p1.html', '_shell', 'local-media']:
+            for path in ['p1.html', '_shell']:
                 (output / path).mkdir(parents=True)
-            (output / 'index.html').write_text('homepage')
+            (output / 'index.html').write_text('<img src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/logo.webp">')
             (output / 'ads.txt').write_text('google.com, pub-8782637659456848, DIRECT, f08c47fec0942fa0')
             (output / 'p1.html/index.html').write_text('class resources')
             (output / '_shell/index.html').write_text('app shell')
@@ -101,10 +101,10 @@ class PagesTests(unittest.TestCase):
             self.assertEqual(pages.verify_sitemap(output), 1)
             self.assertEqual((output / 'sitemap.xml').read_text(), xml)
 
-    def test_missing_media_blocks_deployment(self):
+    def test_unresolved_local_media_blocks_deployment(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
-            (output / 'index.html').write_text('homepage')
+            (output / 'index.html').write_text('<img src="/local-media/missing.webp">')
             (output / 'ads.txt').write_text('publisher')
-            with self.assertRaisesRegex(ValueError, 'standalone export'):
+            with self.assertRaisesRegex(ValueError, 'Unresolved local media'):
                 pages.prepare(output)

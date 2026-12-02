@@ -9,35 +9,35 @@
     font-family: 'Rubik';
     font-style: normal;
     font-weight: 300;
-    src: local('Rubik Light'), local('Rubik-Light'), url("/__l5e/assets-v1/eff919b7-0421-45f3-8cf3-40f834774531/bafd4efc-ijwhbxyifdniv7fqj2md8wu.ttf") format('truetype')
+    src: local('Rubik Light'), local('Rubik-Light'), url("https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/ce7b40ab-f854-468e-a203-c74c132e08cc/bafd4efc-ijwhbxyifdniv7fqj2md8wu.ttf") format('truetype')
 }
 
 @font-face {
     font-family: 'Rubik';
     font-style: normal;
     font-weight: 400;
-    src: local('Rubik'), local('Rubik-Regular'), url("/__l5e/assets-v1/5f24eefb-a75c-4d3b-8760-aa5e72c544b8/63571405-ijwkbxyifdniv7nbrxk.ttf") format('truetype')
+    src: local('Rubik'), local('Rubik-Regular'), url("https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/0a1f671b-a46a-4f5c-9956-d46047ce026a/63571405-ijwkbxyifdniv7nbrxk.ttf") format('truetype')
 }
 
 @font-face {
     font-family: 'Rubik';
     font-style: normal;
     font-weight: 500;
-    src: local('Rubik Medium'), local('Rubik-Medium'), url("/__l5e/assets-v1/9fe73825-3a39-478c-855c-7ceea701960e/94558f07-ijwhbxyifdniv7eyjmmd8wu.ttf") format('truetype')
+    src: local('Rubik Medium'), local('Rubik-Medium'), url("https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/615ba6b5-4b88-4081-84dd-cd673d2c0cfa/94558f07-ijwhbxyifdniv7eyjmmd8wu.ttf") format('truetype')
 }
 
 @font-face {
     font-family: 'Rubik';
     font-style: normal;
     font-weight: 700;
-    src: local('Rubik Bold'), local('Rubik-Bold'), url("/__l5e/assets-v1/4bf2a237-6934-4dc2-9472-8d46662e6768/6981bb38-ijwhbxyifdniv7f6igmd8wu.ttf") format('truetype')
+    src: local('Rubik Bold'), local('Rubik-Bold'), url("https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/5088f44e-0409-4227-ba01-41e8e5343cd5/6981bb38-ijwhbxyifdniv7f6igmd8wu.ttf") format('truetype')
 }
 
 @font-face {
     font-family: 'Rubik';
     font-style: normal;
     font-weight: 900;
-    src: local('Rubik Black'), local('Rubik-Black'), url("/__l5e/assets-v1/c1ae9e99-e535-4e76-bcf6-5a0056dd3203/09e89ed8-ijwhbxyifdniv7fcimmd8wu.ttf") format('truetype')
+    src: local('Rubik Black'), local('Rubik-Black'), url("https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/2cbc2303-a90f-4ff8-a57f-facc5ec10d05/09e89ed8-ijwhbxyifdniv7fcimmd8wu.ttf") format('truetype')
 }
 
 .preloader {
@@ -10744,7 +10744,7 @@ a.close-chat {
     width: 100%;
     z-index: 0;
     opacity: .08;
-    background-image: url("/__l5e/assets-v1/7874b6e2-bdc3-4e51-8b25-9519f873f2f5/c0b00c80-whatsapp.webp")
+    background-image: url("https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/d73c4ba4-5a74-490d-969a-d8275a9601a6/c0b00c80-whatsapp.webp")
 }
 
 .dAbFpq {

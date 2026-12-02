@@ -36,8 +36,8 @@ describe('Class examinations pages', () => {
   it('lists every file format the collection holds, ZIP first', async () => {
     const items = await loadRepositoryDocuments('exams-p4');
     const formats = new Set(items.map(item => documentExtension(item.pdfUrl)));
-    expect(repos['exams-p4']?.count).toBe(8);
-    expect(items).toHaveLength(8);
+    expect(repos['exams-p4']?.count).toBe(10);
+    expect(items).toHaveLength(10);
     expect([...formats].sort()).toEqual(['docx', 'pdf', 'zip']);
     expect(items[0]?.pdfUrl).toMatch(/P4\.zip$/);
   });

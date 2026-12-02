@@ -15,32 +15,18 @@ vi.mock('@tanstack/react-router', () => ({
 afterEach(() => { cleanup(); vi.restoreAllMocks(); location.pathname = '/'; offerInstall(null); localStorage.clear(); });
 
 describe('Shared class navigation', () => {
-  it('toggles the install card and dismisses it outside or with its close control', () => {
+  it('switches the existing theme control without opening an install card', () => {
     render(<LibraryShell>Page content</LibraryShell>);
-    const install = screen.getByRole('button', { name: 'Install the app' });
-    fireEvent.click(install);
-    expect(screen.getByRole('dialog', { name: 'Install the app' })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Close install card' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to dark theme' }));
+    expect(document.documentElement).toHaveClass('dark');
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to light theme' }));
+    expect(document.documentElement).not.toHaveClass('dark');
     expect(screen.queryByRole('dialog', { name: 'Install the app' })).not.toBeInTheDocument();
-    fireEvent.click(install);
-    fireEvent.click(screen.getByText('Page content'));
-    expect(screen.queryByRole('dialog', { name: 'Install the app' })).not.toBeInTheDocument();
-    fireEvent.click(install);
-    fireEvent.click(screen.getByRole('button', { name: 'Toggle class menu' }));
-    expect(screen.queryByRole('dialog', { name: 'Install the app' })).not.toBeInTheDocument();
-  });
-
-  it('offers the app downloads from the app-bar card', () => {
-    render(<LibraryShell>Page content</LibraryShell>);
-    fireEvent.click(screen.getByRole('button', { name: 'Install the app' }));
-    expect(screen.getByRole('button', { name: /download the fresh app apk/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Get the Fresh App on Google Play' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Get the Fresh App on the Apple App Store' })).toBeInTheDocument();
   });
 
   it('dismisses the phone drawer from its backdrop or close control', () => {
     vi.spyOn(window, 'matchMedia').mockImplementation(query => ({
-      matches: true, media: query, onchange: null,
+      matches: query === '(max-width: 767px)', media: query, onchange: null,
       addListener: vi.fn(), removeListener: vi.fn(),
       addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn(),
     }));
@@ -113,7 +99,7 @@ describe('Shared class navigation', () => {
 
   it('closes the phone menu on Escape and returns focus to its toggle', () => {
     vi.spyOn(window, 'matchMedia').mockImplementation(query => ({
-      matches: true, media: query, onchange: null,
+      matches: query === '(max-width: 767px)', media: query, onchange: null,
       addListener: vi.fn(), removeListener: vi.fn(),
       addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn(),
     }));
@@ -129,7 +115,7 @@ describe('Shared class navigation', () => {
 
   it('closes an open phone menu when the page changes', () => {
     vi.spyOn(window, 'matchMedia').mockImplementation(query => ({
-      matches: true, media: query, onchange: null,
+      matches: query === '(max-width: 767px)', media: query, onchange: null,
       addListener: vi.fn(), removeListener: vi.fn(),
       addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn(),
     }));

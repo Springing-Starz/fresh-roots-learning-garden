@@ -1,34 +1,59 @@
-# Class examinations pages
-- [x] Finish empty Examinations pages for P7 and S1–S6; 33 focused tests and all 28 desktop/phone collection-button checks pass, including the empty-folder image.
-- [x] Point each class Examinations button at its own documents page listing every PDF, Word file and the full ZIP; 6 focused tests pass, and browser checks confirm the menu opens the page, the reader shows a real exam paper, and the ZIP opens its own download page. P7 and S1-S6 keep their audited destinations until files exist.
+# Restore repository app
 
-# Instant dropdowns
-- [x] Make class and legacy dropdowns open before hydration; 27 checks pass, including hydration handoff, and delayed-loading desktop/phone browser tests verify opening, switching and dismissal.
+## External media cleanup
+- [x] Verify all local media exists in the external Assets repository
+- [x] Redirect all app media references while preserving bundled movie and series JSON (all six catalog hashes unchanged)
+- [x] Verify actual remote logos, thumbnails, library images, fonts and the curious-cat GIF (phone/desktop; no local-media requests after deletion)
+- [x] Remove verified local media and offline scraping caches, run regression tests and commit (12,242 identical remote files; 460 tests passed, 4 skipped; 13 export tests passed)
 
-# Visitor notices
-- [x] Show install immediately before cookies on all pages, bypass installed or unsupported devices, and verify dismissal and saved preferences; 28 tests pass, desktop/phone and real shared-document flows verified, preview build OK.
+## FreshFlix remaining performance fixes
+- [x] Bound the series grid to 30 cards per page and keep full-catalog filtering usable
+- [x] Stop cold movie and TV visits fetching homepage shelves; reuse cached recommendations only
+- [x] Synchronize generated category paths and verify real local-detail thumbnail fallbacks
+- [x] Run regression tests and verify real browsing on phone and desktop (455 passed, 4 skipped; no browser errors; real network savings and full stream playback remain unmeasured)
 
-# Repository import
-- [x] Import library source and dependencies while preserving this project’s runtime.
-- [x] Rehome original media into this project.
-- [x] Verify entrance, real search results, document pages, class hubs, and desktop/phone layout; all 212 repository tests pass.
-- [ ] External Office document rendering verification — blocked by external viewer availability.
+## FreshFlix mobile data savings
+- [x] Defer extra homepage fetching and progressively mount shelves
+- [x] Cap TMDB card artwork at w185/w342
+- [x] Load playback library on watch intent only
+- [x] Disable route prefetching, including series/shelf links
+- [x] Make FreshFlix web fonts nonblocking with system fallbacks
+- [x] Keep local search immediate; debounce remote search 400ms with a two-character minimum
+- [x] Replace movie/series backdrop blur with overlays
+- [x] Run regression tests and verify browsing, search and playback intent on phone and desktop (no published visitor vitals available; real movie player downloads only after Play)
 
-# Standalone media export
-- [x] Make external deployment automatically materialize and validate local media, without ZIP downloads; all 189 real files validated and 15 focused checks passed.
-- [x] Create and test a repeatable export with local media and external-hosting instructions; 4 export checks and 212 library checks passed.
-- [x] Download all 189 project media files (9.7 MB), validate every local reference, inspect the clean source archive, and deliver it; external deployment remains unverified.
+## Local movie artwork
+- [x] Create and test resumable WebP baking for both movie catalogs
+- [x] Download all available posters, horizontal backdrops and thumbnails; report failures (10,632 saved, 10 unavailable sources retain existing links)
+- [x] Prefer baked images on cards, jumbotrons and player covers; preserve fallback behavior
+- [x] Verify local-image rendering on desktop and phone and commit the work (60 frontend tests and 5 baker tests passed; external image servers blocked during cover verification)
 
-# GitHub Pages migration
-- [x] Accept homepage-only TanStack output as the 404 fallback; 8 Python and 15 deployment tests pass, and the full standalone build validates 189 media files and 654 pages. Real homepage-only 404 serves populated mathematics search results after React's recoverable hydration warning; dedicated shells remain preferred.
-- [x] Create a public-page sitemap and robots.txt link; verify 654 live-preview XML entries and 21 focused tests. Pages preparation validates the production domain and every listed output file; full external artifact verification still requires the manual GitHub workflow below.
-- [x] Enable production-only AdSense using the existing publisher and cookie choice; browser check confirms acceptance loads once and essential-only blocks (ad network mocked).
-- [x] Add a separate static publishing configuration, legacy URL output, deployment workflow, and migration instructions.
-- [x] Test publishing safeguards and ad loading; prepare updated standalone source with all 189 validated media files. 17 focused JS tests and 6 Python checks pass; preview build is OK.
-- [x] Run the external static build and review all generated pages — fixed the SPA shell path (`/_shell`) and shell-file detection; full build with all 189 media files passes, sitemap verifies 654 generated pages, and all 15 deployment tests plus 6 Python checks pass.
-- [ ] Deploy and confirm live traffic and AdSense — requires the user's repository and Pages approval.
+## Local movie metadata enrichment
+- [ ] Add resumable Mobifliks baseline scraping and conservative TMDB matching
+- [ ] Enrich both bundled movie catalogs and report source gaps honestly
+- [ ] Load catalog cards/details locally without runtime metadata lookups
+- [ ] Test fallback, matching, identity preservation, and verify a real movie page
 
-# Clean manual advertisements
-- [x] Add labeled, stable catalog and document ad spaces; 19 focused tests pass and desktop/phone checks confirm eight preceding documents, intact downloads, no horizontal overflow, and no preview ad requests.
-- [x] Configure manual units — confirmed Catalog Feed `6708057658` and Document Detail `7993219163` for the supplied publisher; add exact-value regression checks.
-- [ ] Confirm live manual ads and disable unwanted Auto Ads — requires production deployment and the user's AdSense settings; previews intentionally remain ad-free.
+- [x] Inspect source routes, assets, services, and data
+- [x] Restore application source and bundled media without repository metadata
+- [x] Preserve target platform configuration and required dependencies
+- [x] Restore and verify the public TMDB movie-data endpoint
+- [x] Run focused tests and inspect the restored app on desktop and phone
+- [x] Request the existing TMDB API key securely for live-provider verification
+
+## Mobifliks recovery (Dec 2026)
+- [x] Series: 917 of 1,041 series refreshed, 1,106 seasons verified (155 seasons still unverified)
+- [x] Luganda movies + cartoons: added 92 releases via verified file-name matching
+- [ ] Remaining Luganda/cartoon recovery: previous member scan cancelled; unresolved rows need further source checks
+- [x] English recovery: imported 95 unique titles from 99 verified cached rows; unchecked/problematic titles excluded
+
+## Catalog visibility and search separation
+- [x] Publish verified English cache entries into the bundled catalog
+- [x] Add non-translated movies to category navigation
+- [x] Separate local series and TMDB trailers in search filters and groups
+- [x] Verify catalog, category browsing, search and correct English playback selection (live source timed out; actual playback not confirmed)
+
+## Player notices
+- [x] Delay slow-connection recovery to 20 seconds without stopping playback
+- [x] Place slow-connection, unavailable and playback-error notices inside the video frame
+- [x] Verify retry, cancel and request actions on desktop and phone (44 tests passed; stalled and unavailable movie flows verified in the browser)

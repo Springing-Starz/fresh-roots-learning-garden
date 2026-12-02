@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findMoreDocumentsRepo } from '@/data/more-documents';
+import { findMoreDocumentsRepo, moreDocumentsClass, packagesHrefForClass } from '@/data/more-documents';
 import { loadRepositoryDocuments } from '@/lib/repository-catalog';
 import type { ClassHubData } from '@/lib/class-hubs';
 
@@ -7,11 +7,13 @@ const hubs = import.meta.glob<{ default: ClassHubData }>('@/data/class-hubs/*.js
 
 describe('Holiday Packages', () => {
   it('opens the packages documents page from every class Holiday Packages button', () => {
-    for (const hub of Object.values(hubs)) {
+    for (const [path, hub] of Object.entries(hubs)) {
       const menu = hub.default.menus.find(item => item.label === 'HOLIDAY PACKAGES');
       if (!menu) continue;
-      expect(menu.href).toBe('/more/packages');
-      expect(menu.items).toEqual([]);
+      const key = moreDocumentsClass(path.split('/').at(-1)?.replace(/\.json$/, '') ?? '');
+      expect(key, path).toBeTruthy();
+      expect(menu.href, path).toBe(packagesHrefForClass(key ?? ''));
+      expect(menu.items, path).toEqual([]);
     }
   });
   it('has an empty packages catalog while the repository is empty', async () => {

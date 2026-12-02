@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-const logo = { url: '/__l5e/assets-v1/0febdb20-b9e6-41d0-92df-3787682931c5/app-logo-loader.png' };
+const logo = { url: 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/9e5c96b0-dec0-4875-bb52-c501228167ec/app-logo-loader.webp' };
 
 // Delay feedback only, never the operation or its completed content.
 export function useLoadingIndicator(loading: boolean) {
@@ -12,9 +12,9 @@ export function useLoadingIndicator(loading: boolean) {
   return loading && visible;
 }
 
-export function LogoLoader({ label = 'Loading…' }: { label?: string }) {
+export function LogoLoader({ label = 'Loading…', imageSrc = logo.url }: { label?: string; imageSrc?: string }) {
   return <div className="logo-loader" role="status" aria-label={label}>
     <span className="logo-loader-ring" aria-hidden="true" />
-    <img className="logo-loader-image" src={logo.url} alt="" aria-hidden="true" />
+    <img className="logo-loader-image" src={imageSrc} alt="" aria-hidden="true" />
   </div>;
 }

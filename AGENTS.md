@@ -29,37 +29,18 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## Repository import
-- Preserve imported TanStack routes, shared library shell, and static catalogs to retain navigation and search behavior.
-- Rehome imported binary media with project-owned asset pointers so another project’s storage is not required.
-- Keep the current project runtime and generated route tree; repository imports must not replace deployment configuration or repository metadata.
+## Application architecture
 
-## Standalone exports
-- Keep Lovable media pointers in the working project; materialize and rewrite them only in an external source export so self-hosted media needs no Lovable proxy.
-- External hosting builds use the staged standalone builder to download validated media and rewrite references before compiling; this keeps deployed assets local without changing Lovable's working media pointers.
-- Use the export script to validate every downloaded media file and reject unmapped media references so exports cannot silently contain broken media.
-
-## External static deployment
-- Derive sitemap pages from explicit route decisions and registered legacy catalogs; prerender XML for Pages and verify each listed HTML file before deployment, excluding shell-only document/repository URLs and non-page-specific dates.
-- Keep GitHub Pages configuration separate from the Lovable runtime; prerender catalog URLs and convert directory output to literal legacy HTML files to preserve incoming links.
-- Deploy Pages only by manual workflow that materializes standalone source automatically; refuse unresolved media or missing page output so failed preparation cannot replace the live site.
-- Prefer dedicated TanStack shell files for Pages 404 output, falling back to the validated homepage when absent, so differing prerender layouts remain deployable.
-- Load AdSense only on the approved production hostname with the production flag; previews must not generate ad traffic.
-
-## Manual advertisements
-- Keep manual unit IDs in `src/data/ad-units.json` (null until supplied); render fixed-size labeled bands after eight catalog items and after document information, never inside resource cards or readers, to separate ads from downloads.
-- Queue each ad DOM element once and only on the approved production host; keep preview placeholders request-free and preserve the existing production bootstrap.
-
-## Exam collections
-- Build exam catalog pages, records and viewer index entries with `scripts/build_exams_catalog.py` from the exam repository tree, and wire class hubs to them with `scripts/link_exams_menus.py`, so adding a class folder needs no hand-edited catalog.
-- Register empty exam collections for known classes as well as populated ones, so class buttons always reach a valid documents page.
-
-## Visitor notices
-- The install prompt is the only visitor notice; it opens only when the browser reports the app is installable.
-
-## Early interactions
-- Mark class and legacy dropdown triggers with `data-toggle="dropdown"`; keep the inline early-tap script and its typed test implementation synchronized and support both direct menus and reveal wrappers so static first taps work before hydration.
-
-<!-- AGENT-MEMORY:BEGIN -->
-- Scope document and information-page typography with explicit pixel sizes rather than root-relative units; imported legacy styles intentionally use a 10px root and must not shrink modern page text.
-<!-- AGENT-MEMORY:END -->
+- Keep Fresh Teacher's Library and FreshFlix as separate top-level experiences sharing the TanStack root; their navigation, themes, metadata, and data providers intentionally differ.
+- Bundle catalogs but resolve static media from the external Assets repository at presentation boundaries; keep TMDB server-only so source stays lightweight without changing catalog or playback identities.
+- Partition search by local movie/series identity before grouping by VJ; this prevents local TV entries from leaking into movie or remote-trailer filters.
+- Namespace original-language local movie IDs separately from translations; identical title/year releases must retain distinct search and playback identities.
+- Keep playback recovery and unavailable states inside the fixed video frame; this prevents notices from shifting the detail page.
+- Enrich local movie catalogs offline using parsed public Mobifliks metadata followed by conservative TMDB matches; cache only public metadata, preserve release identities/streams, and report gaps rather than fabricate coverage.
+- Expand compact TMDB image paths at the catalog presentation boundary and read local movie details without upstream metadata requests; remote discovery/trailer titles retain their existing API path.
+- Resolve baked movie artwork through the source-URL manifest and shared remote-media helper; offline baking is a publishing workflow for the external Assets repository, not app-bundled media.
+- Mount homepage shelves progressively and fetch extra shelves only at the scroll sentinel; this avoids downloading and rendering unseen catalog rows.
+- Share poster sizing and remote-search thresholds in a browser-safe policy module; this keeps data-saving limits consistent and testable without altering server catalogs.
+- Keep the series index grid paginated with full-catalog filtering; replacing each page bounds mounted images and hooks on low-memory phones.
+- Read homepage recommendations cache-only on movie and TV details; direct visits must not fetch homepage shelves just for recommendations.
+- Generate category slugs alongside the catalog summary; static category pages must stay synchronized with current catalog navigation.

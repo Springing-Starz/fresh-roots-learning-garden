@@ -33,9 +33,10 @@ export function DocumentDetail({ data, context }: { data: DocumentData; context:
     <section className="document-overview"><h1>{resourceTitle(data.item)}</h1>
       <div className="dg-card-actions"><DocumentDownload item={data.item} /><DocumentShare item={data.item} /><a className="document-original" href={data.item.pdfUrl} target="_blank" rel="noopener noreferrer"><ExternalLink size={18} aria-hidden="true" />Open original</a></div>
     </section>
+    <AdBanner key={`${data.slug}-actions`} placement="document" identity={`${data.slug}-actions`} />
     {isPackage ? <p className="document-package-note">This ZIP contains all {data.related.length} files listed below. View or download any single file, or download the complete ZIP above.</p> : <DocumentViewer key={data.item.pdfUrl} item={data.item} />}
     <DocumentInformation content={content} bytes={bytes} />
-    <AdBanner key={data.slug} placement="document" identity={data.slug} />
+    <AdBanner key={`${data.slug}-bottom`} placement="document" identity={`${data.slug}-bottom`} />
     {data.related.length > 0 && <section className="document-related"><h2>{isPackage ? 'Files in this package' : 'Related documents'}</h2><DocumentSearchInput query={query} onChange={setQuery} items={data.related} /><DocumentGallery ads={false} items={filterResources(data.related, query)} sourceItems={data.related} sourcePath={data.path} query={query} onQueryChange={setQuery} onClear={() => setQuery('')} initialContext={context} afterUrl={data.item.pdfUrl} onView={(element, item) => void view(element, item)} />{viewerError && <p role="alert">{viewerError}</p>}</section>}
   </main>;
 }

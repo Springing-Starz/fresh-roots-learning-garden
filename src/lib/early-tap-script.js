@@ -118,6 +118,10 @@ function installEarlyTapQueue() {
     var origin = event.target;
     if (!origin || !origin.closest)
       return;
+    if (/\/freshflix(?:\/|$)/.test(window.location.pathname) || document.documentElement.getAttribute('data-app') === 'freshflix')
+      return;
+    if (origin.closest('[data-native-dropdown]'))
+      return;
     if (earlyControl && !earlyControl.parentElement?.contains(origin)) {
       pending = null;
       clearEarly();
