@@ -44,3 +44,4 @@ use the editor.
 - Keep the series index grid paginated with full-catalog filtering; replacing each page bounds mounted images and hooks on low-memory phones.
 - Read homepage recommendations cache-only on movie and TV details; direct visits must not fetch homepage shelves just for recommendations.
 - Generate category slugs alongside the catalog summary; static category pages must stay synchronized with current catalog navigation.
+- Serve the AdSense site tag from the root head on every page, gated only by the shared host allowlist in the adsense lib; this keeps the tag findable by Google wherever it crawls while previews and localhost never generate ad requests.
